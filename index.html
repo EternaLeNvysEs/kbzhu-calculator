@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Калькулятор КБЖУ</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111827;
+            color: #ffffff;
+            margin: 0;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: 40px auto;
+            background: #1f2937;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 0 25px rgba(0, 0, 0, 0.4);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #9ca3af;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 7px;
+            font-weight: bold;
+        }
+
+        input, select {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #374151;
+            color: white;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        input:focus, select:focus {
+            outline: 2px solid #f59e0b;
+        }
+
+        button {
+            width: 100%;
+            padding: 14px;
+            margin-top: 12px;
+            border: none;
+            border-radius: 10px;
+            background: #f59e0b;
+            color: #111827;
+            font-size: 17px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #d97706;
+        }
+
+        .btn-save {
+            background: #10b981;
+        }
+
+        .btn-save:hover {
+            background: #059669;
+        }
+
+        .results {
+            margin-top: 25px;
+            padding: 20px;
+            background: #111827;
+            border-radius: 14px;
+        }
+
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            border-bottom: 1px solid #374151;
+            font-size: 17px;
+        }
+
+        .result-item:last-child {
+            border-bottom: none;
+        }
+
+        .value {
+            font-weight: bold;
+            color: #fbbf24;
+        }
+
+        .note {
+            margin-top: 20px;
+            font-size: 13px;
+            color: #9ca3af;
+            line-height: 1.5;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>Калькулятор КБЖУ</h1>
+    <p class="subtitle">Расчёт калорий, белков, жиров и углеводов</p>
+
+    <div class="form-group">
+        <label for="gender">Пол:</label>
+        <select id="gender" onchange="calculate()">
+            <option value="male">Мужской</option>
+            <option value="female">Женский</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="age">Возраст:</label>
+        <input type="number" id="age" value="19" min="10" max="100" oninput="calculate()">
+    </div>
+
+    <div class="form-group">
+        <label for="height">Рост, см:</label>
+        <input type="number" id="height" value="169" min="100" max="230" oninput="calculate()">
+    </div>
+
+    <div class="form-group">
+        <label for="weight">Вес, кг:</label>
+        <input type="number" id="weight" value="59" min="30" max="250" step="0.1" oninput="calculate()">
+    </div>
+
+    <div class="form-group">
+        <label for="activity">Уровень активности:</label>
+        <select id="activity" onchange="calculate()">
+            <option value="1.2">Минимальная активность</option>
+            <option value="1.375">Лёгкая активность 1–3 раза в неделю</option>
+            <option value="1.55" selected>Средняя активность 3–5 раз в неделю</option>
+            <option value="1.725">Высокая активность 6–7 раз в неделю</option>
+            <option value="1.9">Очень высокая активность</option>
+        </select>
+    </div>
+
+    <div class="form-group">
+        <label for="goal">Цель:</label>
+        <select id="goal" onchange="calculate()">
+            <option value="0" selected>Поддержание веса</option>
+            <option value="-300">Мягкое снижение веса</option>
+            <option value="300">Набор массы</option>
+        </select>
+    </div>
+
+    <button onclick="calculate()">Рассчитать</button>
+
+    <div class="results">
+        <div class="result-item">
+            <span>Базовый обмен:</span>
+            <span class="value" id="bmr">0 ккал</span>
+        </div>
+
+        <div class="result-item">
+            <span>Суточная калорийность:</span>
+            <span class="value" id="calories">0 ккал</span>
+        </div>
+
+        <div class="result-item">
+            <span>Белки:</span>
+            <span class="value" id="proteins">0 г</span>
+        </div>
+
+        <div class="result-item">
+            <span>Жиры:</span>
+            <span class="value" id="fats">0 г</span>
+        </div>
+
+        <div class="result-item">
+            <span>Углеводы:</span>
+            <span class="value" id="carbs">0 г</span>
+        </div>
+    </div>
+
+    <button class="btn-save" onclick="saveToFile()">Сохранить результат в файл</button>
+
+    <p class="note">
+        Расчёт является примерным. Формула даёт ориентир, а не медицинскую рекомендацию.
+        Для точной настройки питания лучше учитывать самочувствие, активность и рекомендации специалиста.
+    </p>
+</div>
+
+<script>
+    function calculate() {
+        const gender = document.getElementById('gender').value;
+        const age = parseInt(document.getElementById('age').value);
+        const height = parseFloat(document.getElementById('height').value);
+        const weight = parseFloat(document.getElementById('weight').value);
+        const activity = parseFloat(document.getElementById('activity').value);
+        const goal = parseInt(document.getElementById('goal').value);
+
+        if (!age || !height || !weight || age <= 0 || height <= 0 || weight <= 0) {
+            return;
+        }
+
+        let bmr;
+
+        if (gender === "male") {
+            bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+        } else {
+            bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+        }
+
+        const totalCalories = Math.round((bmr * activity) + goal);
+
+        const protGrams = Math.round(weight * 1.6);
+        const fatGrams = Math.round(weight * 0.9);
+
+        const protKcal = protGrams * 4;
+        const fatKcal = fatGrams * 9;
+
+        let carbGrams = Math.round((totalCalories - protKcal - fatKcal) / 4);
+
+        if (carbGrams < 0) {
+            carbGrams = 0;
+        }
+
+        document.getElementById('bmr').innerText = Math.round(bmr) + " ккал";
+        document.getElementById('calories').innerText = totalCalories + " ккал";
+        document.getElementById('proteins').innerText = protGrams + " г";
+        document.getElementById('fats').innerText = fatGrams + " г";
+        document.getElementById('carbs').innerText = carbGrams + " г";
+    }
+
+    function saveToFile() {
+        const genderText = document.getElementById('gender').options[document.getElementById('gender').selectedIndex].text;
+        const age = document.getElementById('age').value;
+        const height = document.getElementById('height').value;
+        const weight = document.getElementById('weight').value;
+        const actText = document.getElementById('activity').options[document.getElementById('activity').selectedIndex].text;
+        const goalText = document.getElementById('goal').options[document.getElementById('goal').selectedIndex].text;
+
+        const bmr = document.getElementById('bmr').innerText;
+        const cal = document.getElementById('calories').innerText;
+        const prot = document.getElementById('proteins').innerText;
+        const fat = document.getElementById('fats').innerText;
+        const carb = document.getElementById('carbs').innerText;
+
+        const textContent = `МОЙ РАСЧЕТ КБЖУ
+---------------------------
+Параметры:
+Пол: ${genderText}
+Возраст: ${age} лет
+Рост: ${height} см
+Вес: ${weight} кг
+
+Активность: ${actText}
+Цель: ${goalText}
+---------------------------
+ИТОГОВЫЕ ДАННЫЕ:
+Базовый обмен: ${bmr}
+Суточная калорийность: ${cal}
+Белки: ${prot}
+Жиры: ${fat}
+Углеводы: ${carb}
+---------------------------
+Расчёт произведён на основе формулы Миффлина-Сан Жеора.
+`;
+
+        const blob = new Blob([textContent], { type: "text/plain;charset=utf-8" });
+        const link = document.createElement("a");
+
+        link.href = URL.createObjectURL(blob);
+        link.download = "my_kbzhu_results.txt";
+        link.click();
+
+        URL.revokeObjectURL(link.href);
+    }
+
+    calculate();
+</script>
+
+</body>
+</html>
