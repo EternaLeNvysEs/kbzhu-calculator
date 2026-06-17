@@ -1,0 +1,2 @@
+# kbzhu-calculator
+Рассчёт КБЖУ
